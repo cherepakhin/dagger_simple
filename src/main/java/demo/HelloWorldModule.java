@@ -3,10 +3,25 @@ package demo;
 import dagger.Module;
 import dagger.Provides;
 
-@Module // How do we make what is needed? (Except classes with @Inject constructor)
+// Модуль (@Module) ПРЕДОСТАВЛЯЕТ (@Provides) реализацию интерфейса HelloWorld
+@Module
 public class HelloWorldModule {
+// 1. Классическая реализация через класс:
     @Provides
     HelloWorld provideHelloWorld() {
-        return () -> "Hello World";
+        return new HelloWorldImpl(); // Возвращаем экземпляр реализации
     }
+
+    private class HelloWorldImpl implements HelloWorld {
+        @Override
+        public String getMessage() {
+            return "Hello World";
+        }
+    }
+
+// 2. Или через лямбда-выражение:
+//    @Provides
+//    HelloWorld provideHelloWorld() {
+//        return () -> "Hello World"; // Возвращаем лямбда-выражение
+//    }
 }

@@ -13,6 +13,8 @@ public class Main {
     public static void main(String[] args) throws Exception {
         System.out.println("=========================================");
         // If compilation fails, see README.md
+        // DaggerMain_HelloWorldComponent is
+        //    GENERATED class by interface HelloWorldComponent and HelloWorldModule
         HelloWorldComponent daggerGeneratedComponent = DaggerMain_HelloWorldComponent.builder().build();
 
         HelloWorld helloWorld = daggerGeneratedComponent.helloWorld();
