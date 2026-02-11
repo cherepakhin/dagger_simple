@@ -3,10 +3,10 @@ package demo;
 import dagger.Module;
 import dagger.Provides;
 
-// Модуль (@Module) ПРЕДОСТАВЛЯЕТ (@Provides) реализацию интерфейса HelloWorld
+// Модуль (@Module) (класс-посредник) ПРЕДОСТАВЛЯЕТ (@Provides) реализацию интерфейса HelloWorld
 @Module
 public class HelloWorldModule {
-// 1. Классическая реализация через класс:
+// 1. Классическая реализация предоставления через класс:
     @Provides
     HelloWorld provideHelloWorld() {
         return new HelloWorldImpl(); // Возвращаем экземпляр реализации

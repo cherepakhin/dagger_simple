@@ -4,7 +4,9 @@ import dagger.Component;
 
 public class Main {
 
-    @Component(modules = HelloWorldModule.class) // реализация в HelloWorldModule.java
+    // @Module в HelloWorldModule.java представляет класс-посредник,
+    // который предоставляет класс, реализующий интерфейс HelloWorld
+    @Component(modules = HelloWorldModule.class)
     interface HelloWorldComponent {
         HelloWorld helloWorld(); // HelloWorld - интерфейс c функцией getMessage()
     }
@@ -15,6 +17,7 @@ public class Main {
         //    GENERATED class by interface HelloWorldComponent and HelloWorldModule
         HelloWorldComponent daggerGeneratedComponent = DaggerMain_HelloWorldComponent.builder().build();
 
+        // получаем объект с интерфейсом HelloWorld
         HelloWorld helloWorld = daggerGeneratedComponent.helloWorld();
         System.out.println(helloWorld.getMessage());
     }
